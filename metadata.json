@@ -1,0 +1,6 @@
+{
+  "name": "CyberShield",
+  "description": "Bilingual (English and Kannada) digital safety and scam-awareness web app with AI Reader, bilingual AI read-aloud audio, Safe Link Checker, Senior Mode, and private user accounts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

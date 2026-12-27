@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+    --font-body: "DM Sans", "Noto Sans Kannada", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  html.senior-mode {
+    font-size: 118.75%;
+  }
+
+  html.senior-mode body {
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  html.senior-mode button,
+  html.senior-mode a[role="button"] {
+    min-height: 3rem;
+  }
+
+  html.lang-kn {
+    font-family: "Noto Sans Kannada", "DM Sans", system-ui, sans-serif;
+  }
+
+  html.lang-kn h1,
+  html.lang-kn h2,
+  html.lang-kn h3,
+  html.lang-kn h4 {
+    font-family: "Noto Sans Kannada", "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.4;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #2dd4bf;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cs-card {
+  border-radius: 1rem;
+  border-width: 1px;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-btn-primary {
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.senior-mode .cs-prose {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.senior-mode .cs-spacing {
+  gap: 1.75rem;
+}
+
+@keyframes cs-bar-pulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.cs-audio-bar {
+  animation: cs-bar-pulse 900ms ease-in-out infinite;
+  transform-origin: bottom;
+}
